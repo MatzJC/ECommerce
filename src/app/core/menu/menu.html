@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJd/rB1I02jFkL6hU6pT1A79Zz18d/y4jJt3kI78H6w3G5uK4H2O6W5g1B6bQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+<nav class="w-full p-4 flex justify-between items-center 
+            bg-gradient-to-r from-pink-600 via-purple-700 to-blue-700 shadow-xl">
+    
+    <div class="text-3xl text-white font-extrabold tracking-wider hover:text-purple-300 transition-colors">
+        Matz Games
+    </div>
+    
+    <div class="flex gap-1 md:gap-4">
+        <a class="text-white p-2 md:hidden hover:bg-purple-800 rounded-lg transition-colors" routerLink=""></a>
+
+        <a class="hidden md:block text-white p-2 rounded-lg font-medium hover:bg-purple-800 transition-colors" [routerLink]="['']">Inicio</a>
+        <a class="hidden md:block text-white p-2 rounded-lg font-medium hover:bg-purple-800 transition-colors" [routerLink]="['games']">Catálogo</a>
+        <a class="hidden md:block text-white p-2 rounded-lg font-medium hover:bg-purple-800 transition-colors" [routerLink]="['aboutus']">Sobre nós</a>      
+        <a class="hidden md:flex items-center gap-2 bg-purple-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-purple-800 transition-colors" [routerLink]="['cart']">
+            
+            <i class="fa-solid fa-cart-shopping text-white"></i>
+            Carrinho
+            
+            <!-- Badge de Contagem (Aparece se cartCount > 0) -->
+            @if (cartCount > 0) {
+                <span class="absolute top-0.5 right-0.5
+                           flex items-center justify-center w-5 h-5 
+                           text-xs font-bold text-white bg-red-600 rounded-full ring-2 ring-purple-600">
+                    {{ cartCount }}
+                </span>
+            }
+        </a>
+    </div>
+
+</nav>

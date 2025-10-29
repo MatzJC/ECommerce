@@ -1,0 +1,65 @@
+<section class="container mx-auto p-4 md:p-8 bg-gray-900 text-white rounded-xl shadow-2xl">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 border-b border-purple-700 pb-6 mb-8 items-center">
+        
+        <div class="p-2 flex items-center justify-center lg:justify-start">
+            <img
+                class="w-32 md:w-40 rounded-full ring-4 ring-purple-600 shadow-lg"
+                src="https://static.vecteezy.com/system/resources/thumbnails/013/218/461/small_2x/gaming-fire-logo-icon-designs-game-pad-with-a-fire-for-gaming-logo-free-vector.jpg"
+                alt="Logo da Matz Games: Controle de videogame em chamas"
+            />
+        </div>
+        
+        <div class="lg:col-span-2 p-4 flex flex-col items-center lg:items-start justify-center gap-2">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white">
+                <span class="text-purple-400">Catálogo</span> Completo
+            </h2>
+            <p class="text-lg text-gray-400">
+                Explore todo o universo de jogos Matz Games.
+            </p>
+        </div>
+    </div>
+
+    <div class="text-xl text-gray-300 mb-10 text-center md:text-left leading-relaxed">
+        <p>Aqui você pode explorar todo o catálogo de jogos da nossa loja. 
+        <span class="text-purple-300 font-semibold">Divirta-se com os títulos mais épicos e imersivos do mundo gamer!</span></p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-10 justify-center">
+        
+        @for (game of games; track game.titulo) {
+            <div
+                class="bg-gray-800 text-white p-4 rounded-xl shadow-lg border border-gray-700 
+                       hover:shadow-purple-500/30 hover:shadow-2xl hover:scale-[1.03] 
+                       transition-all duration-300 ease-in-out 
+                       flex flex-col items-start cursor-pointer"
+            >
+                <img
+                    [src]="game.img"
+                    [alt]="game.titulo"
+                    class="rounded-lg w-full h-48 md:h-56 object-cover mb-4 shadow-md"
+                />
+                
+                <h3 class="text-2xl font-bold text-purple-400 mb-2 truncate w-full">{{ game.titulo }}</h3>
+                
+                <div class="text-lg font-semibold text-green-400 mb-3">
+                    {{game.price | currency:'BRL':'symbol':'1.2-2'}}
+                </div>
+
+                <p class="text-sm text-gray-400 leading-normal mb-4 text-left flex-grow">
+                    {{ game.texto }}
+                </p>
+                
+                <div class="flex gap-3 w-full mt-auto">
+                    <!-- O botão agora é apenas visual, pois o link está no card pai -->
+                    <button
+                        class="flex-grow bg-purple-600 text-white px-4 py-2 rounded-md font-medium text-center" [routerLink]="['/games-page', game.id]"
+                    >
+                        Ver Detalhes
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+
+</section>
