@@ -3,18 +3,20 @@ import {Game} from '../games/games'
 
 @Component({
   selector: 'app-game-card',
+  standalone: true, 
   imports: [],
   templateUrl: './game-card.html',
-  styleUrl: './game-card.scss'
+  styleUrls: ['./game-card.scss']
 })
 export class GameCard {
   @Input()
   public game?: Game;
 
-  @Output()
-  public onBuyClicked = new EventEmitter<string>();
+  @Output() public onBuyClicked = new EventEmitter<Game>();
 
   onClick() {
-    this.onBuyClicked.emit(this.game?.titulo);
+    if (this.game) {
+      this.onBuyClicked.emit(this.game);
+    }
   }
 }

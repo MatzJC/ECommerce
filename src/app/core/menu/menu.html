@@ -20,11 +20,11 @@
             Carrinho
             
             <!-- Badge de Contagem (Aparece se cartCount > 0) -->
-            @if (cartCount > 0) {
+            @if (cartCount() > 0) {
                 <span class="absolute top-0.5 right-0.5
                            flex items-center justify-center w-5 h-5 
                            text-xs font-bold text-white bg-red-600 rounded-full ring-2 ring-purple-600">
-                    {{ cartCount }}
+                    {{ cartCount() }}
                 </span>
             }
         </a>

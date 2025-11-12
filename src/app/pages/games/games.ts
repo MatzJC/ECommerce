@@ -4,7 +4,7 @@ import {CurrencyPipe} from '@angular/common';
 import { GameService } from '../../core/services/game-service';
 
 export interface Game {
-  id: string;
+  id: number;
   titulo: string;
   texto: string;
   img: string;
@@ -18,19 +18,19 @@ export interface Game {
   styleUrls: ['./games.scss']
 })
 export class GamesComponent implements OnInit {
-  public titulo: string = "";
-  public texto: string = "";
-  public img: string = "";
-
-
   public games: Game[] = [];
 
-    constructor(private gameService: GameService) {}
+  constructor(private gameService: GameService) {}
 
   ngOnInit(): void {
-    // 3. Carrega a lista de jogos usando o método do serviço
-    this.games = this.gameService.getAllGames();
-    console.log('Catálogo de jogos carregado:', this.games);
+    this.loadGames();
+  }
+
+  private loadGames(): void {
+    this.gameService.getAllGames().subscribe({
+      next: (data) => this.games = data,
+      error: (err) => console.error('Erro ao carregar games:', err)
+    });
   }
 }
 

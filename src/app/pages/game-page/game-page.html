@@ -53,7 +53,7 @@
                         </p>
         
                     </div>
-                    <button (click)="addToCart()" class="flex-grow bg-purple-600 text-white px-4 py-2 rounded-md font-medium text-center">
+                    <button (click)="openQuantityModal()" class="flex-grow bg-purple-600 text-white px-4 py-2 rounded-md font-medium text-center">
                             Adicionar ao carrinho
                         </button>
                 </div>
@@ -65,5 +65,44 @@
     </div>
     }
 </section>
+
+<!-- Modal de Seleção de Quantidade -->
+@if (isModalOpen()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70" (click)="closeModal()">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-sm transform transition-all scale-100" (click)="$event.stopPropagation()">
+            <h3 class="text-2xl font-bold text-white mb-4 border-b border-purple-600 pb-2">
+                Selecione a Quantidade
+            </h3>
+            
+            <p class="text-gray-300 mb-6">
+                Quantas unidades de <span class="font-semibold text-purple-400">{{ game!.titulo }}</span> você deseja adicionar?
+            </p>
+
+            <!-- Input de Quantidade -->
+            <div class="mb-6">
+                <label for="quantity" class="block text-sm font-medium text-gray-400 mb-2">Quantidade:</label>
+                <input 
+                    type="number" 
+                    id="quantity" 
+                    name="quantity" 
+                    min="1" 
+                    [value]="selectedQuantity()" 
+                    (input)="updateQuantity($event)" 
+                    class="w-full p-3 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-purple-500 appearance-none"
+                >
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="flex justify-end space-x-4">
+                <button (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-600 rounded-lg hover:bg-gray-700 transition duration-150">
+                    Cancelar
+                </button>
+                <button (click)="addToCartWithQuantity()" class="px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 transition duration-150">
+                    Adicionar ({{ selectedQuantity() }})
+                </button>
+            </div>
+        </div>
+    </div>
+}
 
 
